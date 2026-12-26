@@ -1,55 +1,35 @@
-# Design system: Yehia Al-Asouli portfolio
+# Design
 
-## Idea
-One line, every layer. The stack line from the old site becomes the site's one bold,
-interactive element: five stations from interface to infrastructure. Picking a station
-filters the work to the projects built at that layer. Everything around it stays quiet.
+A calm porcelain and petrol frame. The projects bring the colour.
 
-Audience: clients hiring a full-stack developer (US, Saudi Arabia, Palestine).
-Primary job: show end-to-end capability, then get a message on WhatsApp or email.
+## Principles
+- **Show the work first.** The hero is a stage: pick a project and see its real desktop and phone captures on a colour from its own brand. This is the one bold element; everything else stays quiet.
+- **Facts only.** Every project line says what was built, and nothing more.
+- **The title is Full-Stack Engineer.** AI is a feature of some products here, never the job title.
 
-## Colour (roles, light / dark)
-| Role       | Light     | Dark      | Use                                   |
-|------------|-----------|-----------|---------------------------------------|
-| paper      | #FFFFFF   | #0A1224   | page ground                           |
-| surface    | #F1F4F8   | #101B33   | line panel, quiet cards               |
-| ink        | #0F1B33   | #EAF0F8   | text, rules that carry structure      |
-| slate      | #52607A   | #9DAAC2   | secondary text (≥ 4.5:1 on paper)     |
-| rule       | #DCE2EA   | #22314D   | hairlines                             |
-| signal     | #E4002B   | #E4002B   | the line, primary action fill         |
-| signal-ink | #C40025   | #FF6B80   | red used as text                      |
-Night blue ink instead of neutral black ties the palette to transit-map ink.
-Red appears only on the line, the active station and the primary action.
+## Colour (`app/globals.css`)
+| Role | Light | Dark |
+| --- | --- | --- |
+| paper | #f4f6f6 | #0d1416 |
+| surface | #ffffff | #141e21 |
+| ink | #111b1f | #e9f0f0 |
+| slate (secondary text) | #526067 | #9db0b4 |
+| rule | #d5dcde | #28363a |
+| petrol (the only accent) | #0b4f52 | #86d3cb |
+
+The contact footer is deep petrol, #0a3638, in both themes. Project mats use `shot.tone` in `app/content/shared.ts`; white text on a tone must pass 4.5:1.
 
 ## Type
-Archivo, one family. Display at width 115%, weight 800, tight tracking.
-Text at width 100%, weight 400/600. IBM Plex Sans Arabic for Arabic text.
-Scale (1.25): 13 · 16 · 20 · 25 · 31 · 39 · 49 · 61 · 76 · 95 px, fluid with clamp().
-Sentence case everywhere. No all-caps labels, no accent-coloured words in headings.
-
-## Space and shape
-Spacing: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128.
-Radius by hierarchy: chips 999px, buttons 10px, cards 16px, featured panel 24px.
-Measure: body copy ≤ 68ch.
+Instrument Sans for English, Alexandria for Arabic, both variable. Headings are weight 500. English headings are tracked in; Arabic tracking is always 0 and its lines are taller.
 
 ## Layout
-Hero: statement + CTAs left, the line (detailed stations) right. Phone: stacked.
-Work: the line laid flat as a sticky filter above full-width projects. Order: featured panel, lead client,
-two-column clients, InboxHub. Phone: one column, filter scrolls horizontally.
-Screenshots: 1280x800 WebP captures of the live sites in `app/images`.
-How I work: three plain statements + toolbox. Worked with: company list. Contact: dark panel.
+12 columns, 1280px content width. Client cards run wide (desktop capture), narrow (phone capture), narrow, wide. Radii grow with size: screen 12, mat 20, stage 28.
 
 ## Motion
-One load moment: the line draws down once. Station selection animates the filter
-(user-triggered). Everything is static under prefers-reduced-motion.
-
-## Components (composition, no boolean modes)
-- `LineProvider` holds the selected layer; `useLine()` reads it.
-- `LineMap` (hero, detailed) and `LineFilter` (work, compact) are explicit variants over the same context.
-- `FeaturedProject`, `LeadClientProject`, `ClientProjectCard`, `LatestProject` are explicit variants; `WorkItem` applies the filter.
+Only in answer to a person: the stage changing project, captures lifting on hover. All of it stops under reduced motion.
 
 ## Languages
-English at `/`, Arabic at `/ar/`, each with its own root layout (`lang`, `dir`, metadata).
-Words live in `app/content/en.ts` and `ar.ts`, typed by `Copy`, so a missing translation fails the build.
-Links, stacks and screenshots live once in `app/content/shared.ts`.
-CSS uses logical properties (`inline-start`, not `left`). Arabic has no letter-spacing and taller lines.
+English at `/`, Arabic at `/ar/`. All interface text lives in `app/content/en.ts` and `ar.ts`, with shared facts in `shared.ts`. Use logical CSS properties, and wrap Latin names and numbers in `<bdi>`.
+
+## Images
+`app/images/<id>.webp` is 1280x800; `<id>-phone.webp` is 560x1212. Share cards are `public/og/en.png` and `ar.png`, 1200x630.

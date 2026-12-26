@@ -1,22 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Alexandria, Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { getContent, type Locale } from "../content";
 import "../globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  axes: ["wdth"],
-  display: "swap",
-});
-
-const arabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: ["400", "600", "700"],
-  display: "swap",
-});
+const latin = Instrument_Sans({ variable: "--font-latin", subsets: ["latin"], display: "swap" });
+const arabic = Alexandria({ variable: "--font-arabic", subsets: ["arabic"], display: "swap" });
 
 // Next.js does not add basePath to alternates, so it is part of the address here.
 const siteUrl = `https://elassoulidev.github.io${process.env.BASE_PATH ?? ""}`;
@@ -42,8 +31,8 @@ export function pageMetadata(locale: Locale): Metadata {
 
 export const pageViewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a1224" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f6f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1416" },
   ],
 };
 
@@ -56,7 +45,7 @@ export function Document({ locale, children }: { locale: Locale; children: React
     <html
       lang={locale}
       dir={getContent(locale).dir}
-      className={`${archivo.variable} ${arabic.variable}`}
+      className={`${latin.variable} ${arabic.variable}`}
       suppressHydrationWarning
     >
       <head>

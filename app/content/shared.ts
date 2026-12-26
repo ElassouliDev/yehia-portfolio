@@ -1,113 +1,111 @@
 import automotiveaiShot from "../images/automotiveai.webp";
+import automotiveaiPhone from "../images/automotiveai-phone.webp";
 import bplanShot from "../images/bplan.webp";
+import bplanPhone from "../images/bplan-phone.webp";
 import cordspecShot from "../images/cordspec.webp";
+import cordspecPhone from "../images/cordspec-phone.webp";
 import dealersgearShot from "../images/dealersgear.webp";
+import dealersgearPhone from "../images/dealersgear-phone.webp";
 import harwilShot from "../images/harwil.webp";
+import harwilPhone from "../images/harwil-phone.webp";
 import jamilShot from "../images/jamil.webp";
+import jamilPhone from "../images/jamil-phone.webp";
 import rayaShot from "../images/raya.webp";
+import rayaPhone from "../images/raya-phone.webp";
 import sawaShot from "../images/sawa.webp";
+import sawaPhone from "../images/sawa-phone.webp";
 import tamhairShot from "../images/tamhair.webp";
-import type { ClientProject, LayerId, Link, ProjectId } from "./types";
+import tamhairPhone from "../images/tamhair-phone.webp";
+import type { ClientProject, LayerId, Link, ProjectId, Shot } from "./types";
 
 // Facts that read the same in every language.
 
 export const contact = {
   email: "elassoulidev@gmail.com",
   github: { label: "github.com/ElassouliDev", href: "https://github.com/ElassouliDev" },
+  linkedin: null as Link | null, // TBD: the owner's profile address. Hidden until it is set.
   whatsapp: { label: "+972 59-504-2668", href: "https://wa.me/972595042668" },
 };
 
-// The line, top to bottom: from what people see to what keeps it running.
+// From what people see to what keeps it running.
 export const layerTools: { id: LayerId; tools: string[] }[] = [
   { id: "interface", tools: ["Vue.js", "React", "Next.js", "TypeScript"] },
   { id: "app", tools: ["Laravel", "PHP", "REST"] },
-  { id: "ai", tools: ["Python", "FastAPI", "LLM APIs"] },
   { id: "data", tools: ["MySQL", "PostgreSQL", "Supabase", "Firebase", "Pusher"] },
   { id: "infra", tools: ["Linux", "DigitalOcean", "Hostinger", "GoDaddy", "SiteGround", "Self-hosted mail"] },
+  { id: "ai", tools: ["Python", "FastAPI", "LLM APIs"] },
 ];
 
 export const featured = {
   name: "AutomotiveAI",
   stack: ["Next.js", "Laravel", "Python", "FastAPI", "LLM APIs"],
-  layers: ["interface", "app", "ai"] as LayerId[],
   href: "https://automotiveai.com",
-  src: automotiveaiShot,
+  shot: { desktop: automotiveaiShot, phone: automotiveaiPhone, tone: "#9c4a35" },
 };
 
 export const latest = {
   name: "InboxHub",
   services: ["WhatsApp", "Telegram", "Teams", "Slack", "Messenger", "Instagram", "LinkedIn", "Discord", "Gmail", "Outlook", "Upwork", "Mostaql"],
   stack: ["Electron", "JavaScript"],
-  layers: ["interface"] as LayerId[],
   downloadHref: "https://github.com/ElassouliDev/InboxHub/releases/latest",
   sourceHref: "https://github.com/ElassouliDev/InboxHub",
 };
 
-export const alsoBuiltLayers: LayerId[] = ["interface"];
-
-// Screenshots are 1280x800 captures of the live sites, stored in app/images.
-// Newest and strongest first. The first project gets the full-width treatment.
+// Captures of the live sites: 1280x800 desktop and 560x1212 phone, stored in app/images.
+// The grid alternates wide (desktop) and narrow (phone) cards in the order wide, narrow, narrow, wide.
+// Every tone keeps white text above 4.5:1.
 export const projects: {
   id: ProjectId;
   stack: ClientProject["stack"];
-  layers: LayerId[];
   link: Link;
-  src: ClientProject["shot"]["src"];
+  shot: Omit<Shot, "alt">;
 }[] = [
   {
     id: "harwil",
     stack: ["Laravel 11", "Blade", "Tailwind CSS", "MySQL"],
-    layers: ["interface", "app", "data"],
     link: { label: "harwilandco.com", href: "https://harwilandco.com" },
-    src: harwilShot,
+    shot: { desktop: harwilShot, phone: harwilPhone, tone: "#2c4a5e" },
   },
   {
     id: "raya",
     stack: ["Laravel 13", "PHP", "Arabic RTL"],
-    layers: ["interface", "app", "data"],
     link: { label: "View the website", href: "https://raya-website-six.vercel.app" },
-    src: rayaShot,
+    shot: { desktop: rayaShot, phone: rayaPhone, tone: "#1b4a8f" },
   },
   {
     id: "tamhair",
     stack: ["Laravel 13", "Filament 5", "MySQL"],
-    layers: ["interface", "app", "data"],
     link: { label: "tamhair.com", href: "https://tamhair.com" },
-    src: tamhairShot,
+    shot: { desktop: tamhairShot, phone: tamhairPhone, tone: "#8a4b1c" },
   },
   {
     id: "sawa",
     stack: ["Laravel 12", "Livewire", "REST", "MySQL"],
-    layers: ["interface", "app", "data"],
     link: { label: "sawamobile.com", href: "https://sawamobile.com" },
-    src: sawaShot,
+    shot: { desktop: sawaShot, phone: sawaPhone, tone: "#2e5c14" },
   },
   {
     id: "jamil",
     stack: ["Laravel 11", "Tailwind CSS", "MySQL"],
-    layers: ["interface", "app", "data"],
     link: { label: "jamilashkar.com", href: "https://jamilashkar.com" },
-    src: jamilShot,
+    shot: { desktop: jamilShot, phone: jamilPhone, tone: "#3a31a8" },
   },
   {
     id: "dealersgear",
     stack: ["Laravel 11", "Alpine.js", "Blade"],
-    layers: ["interface", "app"],
     link: { label: "dealersgear.com", href: "https://dealersgear.com" },
-    src: dealersgearShot,
+    shot: { desktop: dealersgearShot, phone: dealersgearPhone, tone: "#14614f" },
   },
   {
     id: "cordspec",
     stack: ["Laravel 13", "Filament 5", "MySQL"],
-    layers: ["interface", "app", "data"],
     link: { label: "cordspec.org", href: "https://cordspec.org" },
-    src: cordspecShot,
+    shot: { desktop: cordspecShot, phone: cordspecPhone, tone: "#28466f" },
   },
   {
     id: "bplan",
     stack: ["Laravel 12", "Blade", "MySQL"],
-    layers: ["interface", "app", "data"],
     link: { label: "bplancreatives.com", href: "https://www.bplancreatives.com" },
-    src: bplanShot,
+    shot: { desktop: bplanShot, phone: bplanPhone, tone: "#6d4a08" },
   },
 ];

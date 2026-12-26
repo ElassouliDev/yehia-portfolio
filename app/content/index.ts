@@ -1,7 +1,7 @@
 import { ar } from "./ar";
 import { en } from "./en";
-import { alsoBuiltLayers, contact, featured, latest, layerTools, projects } from "./shared";
-import type { ClientProject, Copy, Layer, LayerId, Locale } from "./types";
+import { contact, featured, latest, layerTools, projects } from "./shared";
+import type { ClientProject, Copy, Layer, Locale } from "./types";
 
 export type * from "./types";
 
@@ -14,24 +14,21 @@ export function getContent(locale: Locale) {
 
   const layers: Layer[] = layerTools.map(({ id, tools }) => ({ id, tools, ...copy.layers[id] }));
 
-  const clients: ClientProject[] = projects.map(({ id, src, link, ...rest }) => {
+  const clients: ClientProject[] = projects.map(({ id, shot, link, ...rest }) => {
     const { alt, linkLabel, ...words } = copy.projects[id];
-    return { id, ...rest, ...words, link: { href: link.href, label: linkLabel ?? link.label }, shot: { src, alt } };
+    return { id, ...rest, ...words, link: { href: link.href, label: linkLabel ?? link.label }, shot: { ...shot, alt } };
   });
-
-  const catalog: LayerId[][] = [featured.layers, latest.layers, ...clients.map((c) => c.layers), alsoBuiltLayers];
 
   return {
     ...copy,
     contact,
     layers,
     clients,
-    catalog,
     featured: {
       ...featured,
       ...f,
       link: { label: f.linkLabel, href: featured.href },
-      shot: { src: featured.src, alt: f.alt },
+      shot: { ...featured.shot, alt: f.alt },
     },
     latest: {
       ...latest,
@@ -41,7 +38,6 @@ export function getContent(locale: Locale) {
         { label: l.source, href: latest.sourceHref },
       ],
     },
-    alsoBuilt: { ...copy.alsoBuilt, layers: alsoBuiltLayers },
   };
 }
 
