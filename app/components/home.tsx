@@ -207,14 +207,12 @@ export function HomePage({ locale }: { locale: Locale }) {
                   {contact.github.label}
                 </ExternalLink>
               </li>
-              {contact.linkedin && (
-                <li>
-                  <span>{ui.contact.linkedin}</span>
-                  <ExternalLink newTab={ui.newTab} href={contact.linkedin.href}>
-                    {contact.linkedin.label}
-                  </ExternalLink>
-                </li>
-              )}
+              <li>
+                <span>{ui.contact.linkedin}</span>
+                <ExternalLink newTab={ui.newTab} href={contact.linkedin.href}>
+                  {contact.linkedin.label}
+                </ExternalLink>
+              </li>
             </ul>
           </div>
           <p className="colophon">
