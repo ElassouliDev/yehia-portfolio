@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, use, useState, type ReactNode } from "react";
-import { layers, type LayerId } from "../data";
+import type { Copy, Layer, LayerId } from "../content";
+import { count } from "../content/count";
 
 // The provider is the only place that knows how the selected layer is stored.
 // LineMap, LineFilter and WorkList read and change it through useLine().
@@ -27,7 +28,7 @@ export function useLine() {
 }
 
 /** Hero variant: every station with its tools. Choosing one jumps to the matching work. */
-export function LineMap() {
+export function LineMap({ layers, ui }: { layers: Layer[]; ui: Copy["ui"] }) {
   const {
     actions: { select },
   } = useLine();
@@ -40,7 +41,7 @@ export function LineMap() {
   return (
     <div className="linemap">
       <p className="linemap-title" id="linemap-title">
-        One line, every layer
+        {ui.lineTitle}
       </p>
       <ol className="stations" aria-labelledby="linemap-title">
         {layers.map((layer) => (
@@ -48,9 +49,9 @@ export function LineMap() {
             <button type="button" className="station-btn" onClick={() => go(layer.id)}>
               <span className="station-name">{layer.name}</span>
               <span className="station-note">{layer.note}</span>
-              <span className="station-go">See work at this layer</span>
+              <span className="station-go">{ui.seeLayer}</span>
             </button>
-            <ul className="chips" aria-label={`${layer.name} tools`}>
+            <ul className="chips" aria-label={ui.toolsOf.replace("{name}", layer.name)}>
               {layer.tools.map((t) => (
                 <li key={t}>{t}</li>
               ))}
@@ -63,16 +64,18 @@ export function LineMap() {
 }
 
 /** Work variant: compact stations that filter the project list in place. */
-export function LineFilter({ counts }: { counts: Record<LayerId, number> }) {
+type LineFilterProps = Pick<Copy, "locale" | "ui"> & { layers: Layer[]; counts: Record<LayerId, number> };
+
+export function LineFilter({ locale, ui, layers, counts }: LineFilterProps) {
   const {
     state: { active },
     actions: { select },
   } = useLine();
 
   return (
-    <div className="linefilter" role="group" aria-label="Filter work by layer">
+    <div className="linefilter" role="group" aria-label={ui.filterLabel}>
       <button type="button" className="lf-btn" aria-pressed={active === null} onClick={() => select(null)}>
-        <span>All layers</span>
+        <span>{ui.allLayers}</span>
       </button>
       {layers.map((layer) => (
         <button
@@ -83,7 +86,7 @@ export function LineFilter({ counts }: { counts: Record<LayerId, number> }) {
           onClick={() => select(layer.id)}
         >
           <span>{layer.name}</span>
-          <span className="lf-count" aria-label={`${counts[layer.id]} projects`}>
+          <span className="lf-count" aria-label={count(locale, ui.projects, counts[layer.id])}>
             {counts[layer.id]}
           </span>
         </button>

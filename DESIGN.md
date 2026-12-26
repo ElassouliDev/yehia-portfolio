@@ -34,7 +34,9 @@ Measure: body copy ≤ 68ch.
 
 ## Layout
 Hero: statement + CTAs left, the line (detailed stations) right. Phone: stacked.
-Work: sticky compact line filter left, projects right. Phone: filter scrolls horizontally above.
+Work: the line laid flat as a sticky filter above full-width projects. Order: featured panel, lead client,
+two-column clients, InboxHub. Phone: one column, filter scrolls horizontally.
+Screenshots: 1280x800 WebP captures of the live sites in `app/images`.
 How I work: three plain statements + toolbox. Worked with: company list. Contact: dark panel.
 
 ## Motion
@@ -44,4 +46,10 @@ One load moment: the line draws down once. Station selection animates the filter
 ## Components (composition, no boolean modes)
 - `LineProvider` holds the selected layer; `useLine()` reads it.
 - `LineMap` (hero, detailed) and `LineFilter` (work, compact) are explicit variants over the same context.
-- `FeaturedProject`, `LatestProject`, `ClientProject` are explicit variants; `WorkList` composes them and applies the filter.
+- `FeaturedProject`, `LeadClientProject`, `ClientProjectCard`, `LatestProject` are explicit variants; `WorkItem` applies the filter.
+
+## Languages
+English at `/`, Arabic at `/ar/`, each with its own root layout (`lang`, `dir`, metadata).
+Words live in `app/content/en.ts` and `ar.ts`, typed by `Copy`, so a missing translation fails the build.
+Links, stacks and screenshots live once in `app/content/shared.ts`.
+CSS uses logical properties (`inline-start`, not `left`). Arabic has no letter-spacing and taller lines.
