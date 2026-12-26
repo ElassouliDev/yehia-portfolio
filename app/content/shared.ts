@@ -23,7 +23,7 @@ import type { ClientProject, LayerId, Link, ProjectId, Shot } from "./types";
 export const contact = {
   email: "elassoulidev@gmail.com",
   github: { label: "github.com/ElassouliDev", href: "https://github.com/ElassouliDev" },
-  linkedin: { label: "Yehia Elassouli", href: "https://www.linkedin.com/in/yehia-elassouli-a47177159/" },
+  linkedin: { label: "Yehia Al-Asouli", href: "https://www.linkedin.com/in/yehia-elassouli-a47177159/" },
   whatsapp: { label: "+972 59-504-2668", href: "https://wa.me/972595042668" },
 };
 
