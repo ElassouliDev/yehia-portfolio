@@ -26,7 +26,7 @@ export type ClientProject = {
 export type Copy = {
   locale: Locale;
   dir: "ltr" | "rtl";
-  meta: { title: string; description: string; ogLocale: string };
+  meta: { title: string; description: string; ogLocale: string; imageAlt: string };
   owner: { name: string; byline: string; headline: string; pitch: string; mailSubject: string };
   facts: { value: string; label: string }[];
   layers: Record<LayerId, { name: string; note: string; tools?: string[] }>;

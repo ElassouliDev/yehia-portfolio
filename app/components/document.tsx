@@ -23,7 +23,10 @@ const siteUrl = `https://elassoulidev.github.io${process.env.BASE_PATH ?? ""}`;
 const paths: Record<Locale, string> = { en: "/", ar: "/ar/" };
 
 export function pageMetadata(locale: Locale): Metadata {
-  const { title, description, ogLocale } = getContent(locale).meta;
+  const { title, description, ogLocale, imageAlt } = getContent(locale).meta;
+  // Fixed files in public/og: the opengraph-image convention links to a wrong
+  // file name when a static export uses route groups.
+  const image = { url: `${siteUrl}/og/${locale}.png`, width: 1200, height: 630, alt: imageAlt };
   return {
     metadataBase: new URL("https://elassoulidev.github.io"),
     title,
@@ -32,8 +35,8 @@ export function pageMetadata(locale: Locale): Metadata {
       canonical: siteUrl + paths[locale],
       languages: { en: siteUrl + paths.en, ar: siteUrl + paths.ar, "x-default": siteUrl + paths.en },
     },
-    openGraph: { title, description, type: "website", locale: ogLocale, url: siteUrl + paths[locale] },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, type: "website", locale: ogLocale, url: siteUrl + paths[locale], images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

@@ -8,6 +8,7 @@ export const en: Copy = {
     description:
       "Full-stack developer (Laravel & PHP) building web platforms from the interface down to the server, including AI products for car dealerships.",
     ogLocale: "en_US",
+    imageAlt: "Portfolio of Yehia Al-Asouli, full-stack developer, with screenshots of recent projects",
   },
   owner: {
     name: "Yehia Al-Asouli",
